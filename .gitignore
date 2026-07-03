@@ -1,0 +1,65 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+.secrets/
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Data and private archives
+data_raw/**
+data_processed/**
+data/**
+outputs/**
+generated/**
+tmp/**
+remote_archives/**
+*.parquet
+*.feather
+*.arrow
+*.duckdb
+*.db
+*.sqlite
+*.csv
+*.xlsx
+*.xls
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.gz
+
+# Assignment/private report artifacts
+report/**/*.docx
+report/**/*.pdf
+report/**/*.pptx
+report/**/*.xlsx
+report/figures/**/*.png
+report/figures/**/*.jpg
+report/figures/**/*.jpeg
+report/figures/**/*.svg
+
+# Copied private/reference projects
+quant_forge_studio/
+
+# Logs and OS/editor files
+logs/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
