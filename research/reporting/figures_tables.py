@@ -13,7 +13,7 @@ import seaborn as sns
 
 
 DEFAULT_INPUT_ROOT = Path("outputs/remote_final")
-DEFAULT_REPORT_DIR = Path("report")
+DEFAULT_REPORT_DIR = Path("assets")
 
 REPORT_PALETTE = {
     "primary_blue": "#144386",
@@ -87,11 +87,11 @@ class ArtifactRecord:
 
 def expected_report_artifacts() -> list[ArtifactRecord]:
     return [
-        ArtifactRecord("figure", "figures/figure_01_execution_nav.png", "正式交易执行净值曲线", "比较 LightGBM 增强、纯财务策略和沪深300在可交易约束下的净值表现。"),
-        ArtifactRecord("figure", "figures/figure_02_execution_drawdown.png", "正式交易执行回撤曲线", "展示三条核心序列的回撤路径和尾部风险。"),
-        ArtifactRecord("figure", "figures/figure_03_execution_impact.png", "成本与流动性约束影响", "比较固定成本版和流动性约束版的累计收益差异。"),
-        ArtifactRecord("figure", "figures/figure_04_lgbm_feature_importance.png", "LightGBM 特征重要性", "说明增强模型主要使用哪些财务和 GTJA190 特征。"),
-        ArtifactRecord("figure", "figures/figure_05_financial_selection_frequency.png", "财务因子滚动筛选频率", "展示 Lasso/Ridge 中最常被选入复合财务指标的变量。"),
+        ArtifactRecord("figure", "figures/01_execution_nav.png", "正式交易执行净值曲线", "比较 LightGBM 增强、纯财务策略和沪深300在可交易约束下的净值表现。"),
+        ArtifactRecord("figure", "figures/02_execution_drawdown.png", "正式交易执行回撤曲线", "展示三条核心序列的回撤路径和尾部风险。"),
+        ArtifactRecord("figure", "figures/03_execution_impact.png", "成本与流动性约束影响", "比较固定成本版和流动性约束版的累计收益差异。"),
+        ArtifactRecord("figure", "figures/04_lgbm_feature_importance.png", "LightGBM 特征重要性", "说明增强模型主要使用哪些财务和 GTJA190 特征。"),
+        ArtifactRecord("figure", "figures/05_financial_selection_frequency.png", "财务因子滚动筛选频率", "展示 Lasso/Ridge 中最常被选入复合财务指标的变量。"),
         ArtifactRecord("table", "tables/table_01_execution_performance.md", "正式交易执行绩效", "报告主绩效表，采用流动性约束版作为主结果。"),
         ArtifactRecord("table", "tables/table_02_execution_impact.md", "交易执行约束摘要", "展示成本、现金、成交完成率和整手阻塞等可交易性指标。"),
         ArtifactRecord("table", "tables/table_03_lgbm_feature_importance.md", "LightGBM 特征重要性 Top 15", "用于解释量价增强模块的主要信息来源。"),
@@ -207,7 +207,7 @@ def build_catalog_markdown(records: list[ArtifactRecord]) -> str:
     lines = [
         "# 图表与结果表目录",
         "",
-        "本目录由 `research.reporting.figures_tables` 生成，用于最终报告引用和复核。",
+        "本目录由 `research.reporting.figures_tables` 生成，用于公开仓库文档引用和复核。",
         "",
         "| 类型 | 文件 | 标题 | 用途 |",
         "| --- | --- | --- | --- |",
@@ -244,29 +244,29 @@ def generate_report_artifacts(
 
     records: list[ArtifactRecord] = []
     expected_records = expected_report_artifacts()
-    stale_ideal_figure = figures_dir / "figure_06_ideal_monthly_nav.png"
+    stale_ideal_figure = figures_dir / "06_ideal_monthly_nav.png"
     stale_ideal_figure.unlink(missing_ok=True)
     _configure_plot_style()
 
-    figure_01 = figures_dir / "figure_01_execution_nav.png"
+    figure_01 = figures_dir / "01_execution_nav.png"
     _plot_execution_nav(nav, figure_01)
     records.append(expected_records[0])
 
-    figure_02 = figures_dir / "figure_02_execution_drawdown.png"
+    figure_02 = figures_dir / "02_execution_drawdown.png"
     _plot_execution_drawdown(nav, figure_02)
     records.append(expected_records[1])
 
-    figure_03 = figures_dir / "figure_03_execution_impact.png"
+    figure_03 = figures_dir / "03_execution_impact.png"
     _plot_execution_impact(performance, figure_03)
     records.append(expected_records[2])
 
     feature_summary = summarize_lgbm_importance(lgbm_importance, top_n=15)
-    figure_04 = figures_dir / "figure_04_lgbm_feature_importance.png"
+    figure_04 = figures_dir / "04_lgbm_feature_importance.png"
     _plot_feature_importance(feature_summary, figure_04)
     records.append(expected_records[3])
 
     selection_summary = summarize_financial_selection(financial_selection, top_n=12)
-    figure_05 = figures_dir / "figure_05_financial_selection_frequency.png"
+    figure_05 = figures_dir / "05_financial_selection_frequency.png"
     _plot_financial_selection(selection_summary, figure_05)
     records.append(expected_records[4])
 
@@ -298,7 +298,7 @@ def generate_report_artifacts(
     _write_markdown_table(_format_quality_summary(quality), quality_path, "表 6：交易回测质量检查")
     records.append(expected_records[10])
 
-    catalog_path = report_dir / "figure_table_catalog.md"
+    catalog_path = report_dir / "figure_table_index.md"
     catalog_path.write_text(build_catalog_markdown(records), encoding="utf-8")
 
     return {
@@ -578,17 +578,18 @@ def dataframe_to_markdown(table: pd.DataFrame) -> list[str]:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Generate report figures and result tables from local final outputs.")
+    parser = argparse.ArgumentParser(description="Generate public documentation figures and result tables from local final outputs.")
     parser.add_argument("--input-root", type=Path, default=DEFAULT_INPUT_ROOT)
-    parser.add_argument("--report-dir", type=Path, default=DEFAULT_REPORT_DIR)
+    parser.add_argument("--assets-dir", type=Path, default=DEFAULT_REPORT_DIR)
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
-    summary = generate_report_artifacts(input_root=args.input_root, report_dir=args.report_dir)
+    summary = generate_report_artifacts(input_root=args.input_root, report_dir=args.assets_dir)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
     main()
+

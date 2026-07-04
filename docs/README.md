@@ -1,28 +1,44 @@
-# Documentation
+# 文档目录
 
-## Start Here
+这组文档把一次 A 股财务质量因子 + GTJA190 + LightGBM 策略研究整理成 Markdown-only 的研究手册。它的主要用途是复盘研究过程，而不是替代原始数据或构成投资建议。
 
-- `research_overview.md`: the high-level research narrative and strategy design.
-- `data_pipeline_public.md`: public data schema, point-in-time rules, return labels, and stock-pool filters.
-- `github_project_roadmap.md`: how this public repository is organized and published.
+## 推荐阅读顺序
 
-## Factor System
+1. [00 项目导读](00_项目导读.md)
+2. [01 策略研究框架](01_策略研究框架.md)
+3. [02 数据管线与 PIT 规则](02_数据管线与PIT规则.md)
+4. [03 财务因子体系](03_财务因子体系.md)
+5. [04 GTJA190 量价因子体系](04_GTJA190量价因子体系.md)
+   - 附录：[04A GTJA190 因子实现长表](04A_GTJA190因子实现长表.md)
+6. [05 LightGBM 横截面排序](05_LightGBM横截面排序.md)
+7. [06 交易执行与回测口径](06_交易执行与回测口径.md)
+8. [07 远端 CPU 计算工作流](07_远端CPU计算工作流.md)
+9. [08 复现说明](08_复现说明.md)
+10. [09 结果图表索引](09_结果图表索引.md)
+11. [10 踩坑与设计取舍](10_踩坑与设计取舍.md)
+12. [11 术语表](11_术语表.md)
 
-- `financial_factor_design_public.md`: financial feature families and rolling Lasso/Ridge composite scoring.
-- `gtja190_operator_reference.md`: core operators used by the GTJA190 implementation.
-- `gtja190_factor_handbook.md`: compact factor-level handbook and implementation notes.
+## 按主题阅读
 
-## Modeling And Backtest
+| 主题 | 文档 |
+| --- | --- |
+| 项目定位 | [00 项目导读](00_项目导读.md) |
+| 策略框架 | [01 策略研究框架](01_策略研究框架.md) |
+| 数据与未来函数 | [02 数据管线与 PIT 规则](02_数据管线与PIT规则.md) |
+| 财务因子 | [03 财务因子体系](03_财务因子体系.md) |
+| 量价因子 | [04 GTJA190 量价因子体系](04_GTJA190量价因子体系.md)、[04A 因子实现长表](04A_GTJA190因子实现长表.md) |
+| 机器学习排序 | [05 LightGBM 横截面排序](05_LightGBM横截面排序.md) |
+| 可交易回测 | [06 交易执行与回测口径](06_交易执行与回测口径.md) |
+| 远端计算 | [07 远端 CPU 计算工作流](07_远端CPU计算工作流.md) |
+| 私有数据复现 | [08 复现说明](08_复现说明.md) |
+| 图表结果 | [09 结果图表索引](09_结果图表索引.md) |
+| 经验复盘 | [10 踩坑与设计取舍](10_踩坑与设计取舍.md) |
+| 概念速查 | [11 术语表](11_术语表.md) |
 
-- `modeling_and_backtest_public.md`: monthly modeling panel, LightGBM ranking, portfolio construction, costs, liquidity, round lots, and metrics.
-- `../report/tables/`: sanitized public result tables.
+## 说明
 
-## Engineering Notes
+文档中的“我”指这个研究案例的整理者。这样的口吻是刻意保留的：这个仓库首先是给未来复盘使用的说明书，其次才是给外部读者浏览的项目页。
 
-- `remote_compute_workflow_public.md`: local laptop and remote CPU division of labor.
-- `reproducibility_public.md`: private archive layout and rebuild order.
-- `public_repo_file_policy.md`: what can and cannot be published.
+[返回首页](../README.md)
 
-## Development Notes
 
-The private workspace keeps detailed task logs and generated report artifacts. This public documentation is curated from those notes and intentionally excludes raw data, credentials, private paths, and course-submission files.

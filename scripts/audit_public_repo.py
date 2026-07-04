@@ -60,10 +60,6 @@ SENSITIVE_TEXT_PATTERNS = [
 
 ALLOWED_TEXT_HITS = {
     ("scripts/audit_public_repo.py", pattern) for pattern in SENSITIVE_TEXT_PATTERNS
-} | {
-    ("docs/public_repo_file_policy.md", ".secrets"),
-    ("docs/public_repo_file_policy.md", "password"),
-    ("docs/public_repo_file_policy.md", "cookie"),
 }
 
 
@@ -129,3 +125,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

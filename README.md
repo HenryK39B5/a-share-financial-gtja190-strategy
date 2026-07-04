@@ -1,68 +1,92 @@
-# A-Share Financial + GTJA190 Factor Strategy Research
+# A 股财务质量因子 + GTJA190 + LightGBM 策略研究案例
 
-## What This Repository Is
+![Python](https://img.shields.io/badge/Python-3.12-144386)
+![uv](https://img.shields.io/badge/env-uv-BA9966)
+![LightGBM](https://img.shields.io/badge/model-LightGBM-144386)
+![GTJA190](https://img.shields.io/badge/factors-GTJA190-D82542)
+![Tests](https://img.shields.io/badge/tests-74%20passed-2E7D32)
+![Data](https://img.shields.io/badge/data-not%20included-CCCFD9)
 
-This repository documents a research workflow for building a monthly long-only A-share stock selection strategy using financial quality factors, GTJA190 price-volume factors, and LightGBM cross-sectional ranking.
+这个仓库整理了一次 A 股多因子策略研究过程：从财务质量因子、GTJA190 量价因子、LightGBM 横截面排序，到月度组合构建、交易执行约束和远端 CPU 计算工作流。
 
-The repository is designed as a methodological record: it explains how the data pipeline, factor system, modeling panel, portfolio construction, and execution backtest fit together. It does not redistribute licensed market or accounting datasets.
+它更像一个研究案例和复盘手册，而不是一个可直接运行的完整数据产品。由于原始行情和财务数据存在授权限制，公开仓库只保留代码、文档、测试和脱敏后的汇总结果。
 
-## Research Question
+![研究框架](assets/figures/00_research_framework.png)
 
-The central question is whether low-frequency financial quality information can help identify stocks with better future cross-sectional returns, and whether daily price-volume factors can improve the short-horizon ranking quality of that financial signal.
+## 如何阅读这个仓库
 
-The model output is interpreted as a cross-sectional ranking score rather than a precise point forecast of individual stock returns.
+| 阅读目标 | 推荐路径 |
+| --- | --- |
+| 快速了解这个项目 | [项目导读](docs/00_项目导读.md) -> [策略研究框架](docs/01_策略研究框架.md) |
+| 关注数据和未来函数 | [数据管线与 PIT 规则](docs/02_数据管线与PIT规则.md) |
+| 关注因子体系 | [财务因子体系](docs/03_财务因子体系.md) -> [GTJA190 量价因子体系](docs/04_GTJA190量价因子体系.md) |
+| 关注模型和回测 | [LightGBM 横截面排序](docs/05_LightGBM横截面排序.md) -> [交易执行与回测口径](docs/06_交易执行与回测口径.md) |
+| 关注工程复现 | [远端 CPU 计算工作流](docs/07_远端CPU计算工作流.md) -> [复现说明](docs/08_复现说明.md) |
+| 复盘经验教训 | [踩坑与设计取舍](docs/10_踩坑与设计取舍.md) -> [术语表](docs/11_术语表.md) |
 
-## Strategy Overview
+## 项目整理了什么
 
-The workflow has two strategy layers:
+这个案例的重点不是证明某个策略一定有效，而是把一次策略开发中相互依赖的环节梳理清楚：
 
-1. A financial-quality baseline strategy. It constructs financial features from profitability, cash-flow quality, operating efficiency, and balance-sheet risk, then uses rolling Lasso/Ridge screening to build an interpretable composite score.
-2. A GTJA190 + LightGBM enhanced strategy. It keeps the financial features and adds 190 implemented GTJA price-volume factors. LightGBM is trained walk-forward to rank stocks for the next monthly holding period.
+- 如何把财务报表数据转化为可解释的横截面财务质量信号；
+- 如何在不引入未来函数的前提下处理公告日、信号日、调仓日和持有期收益；
+- 如何用 GTJA190 量价因子补充短期市场行为信息；
+- 如何让 LightGBM 学习月度横截面排序，而不是做单只股票价格点预测；
+- 如何把理想组合回测推进到包含交易成本、ADV 限制、分批成交和整手约束的执行回测；
+- 如何在本地轻薄本和远端 CPU 容器之间分工完成重计算任务。
 
-Both strategies are evaluated as monthly long-only Top 20% portfolios. The formal execution backtest includes transaction costs, natural weight drift, ADV limits, multi-day execution, A-share round-lot constraints, and cash from unfilled orders.
+## 结果快照
 
-## Repository Map
+下面结果来自加入交易成本、流动性约束和 A 股整手约束后的正式回测。它们用于说明研究流程已经完整跑通，不构成投资建议。
 
-- `research/`: Python research code for data cleaning, factor calculation, modeling panels, strategies, and reporting.
-- `tests/`: Unit tests using synthetic data and small fixtures.
-- `docs/`: Public methodology notes and implementation references.
-- `report/tables/`: Sanitized summary result tables used for public explanation.
-- `scripts/audit_public_repo.py`: A publication audit that scans for private paths, raw data files, credentials, and course-specific wording.
+| 组合 | 累计收益 | 年化收益 | 最大回撤 | 说明 |
+| --- | ---: | ---: | ---: | --- |
+| 沪深 300 | 46.13% | 5.86% | -45.60% | 基准指数 |
+| 纯财务策略 | 35.05% | 4.62% | -47.92% | 仅使用财务质量因子 |
+| 财务 + GTJA190 + LightGBM | 68.15% | 8.12% | -38.96% | 加入量价增强与排序模型 |
 
-## Data Availability
+完整结果图表见：[结果图表索引](docs/09_结果图表索引.md)。
 
-Licensed raw data and cleaned research panels are not included. Full reproduction requires a private archive following the directory contract in `docs/reproducibility_public.md`.
+## 文档目录
 
-The public repository keeps the code and documents the expected data schema so that the workflow can be rebuilt by users who have equivalent licensed data access.
+| 章节 | 解决的问题 |
+| --- | --- |
+| [00 项目导读](docs/00_项目导读.md) | 这个仓库是什么，应该怎样阅读 |
+| [01 策略研究框架](docs/01_策略研究框架.md) | 研究问题如何拆解，策略链路如何组成 |
+| [02 数据管线与 PIT 规则](docs/02_数据管线与PIT规则.md) | 如何避免未来函数，如何构造收益标签 |
+| [03 财务因子体系](docs/03_财务因子体系.md) | 财务质量信号如何构造与解释 |
+| [04 GTJA190 量价因子体系](docs/04_GTJA190量价因子体系.md) | GTJA190 提供了什么市场行为信息 |
+| [04A GTJA190 因子实现长表](docs/04A_GTJA190因子实现长表.md) | 190 个已实现因子的字段、算子和备注 |
+| [05 LightGBM 横截面排序](docs/05_LightGBM横截面排序.md) | 模型如何学习月度相对收益排序 |
+| [06 交易执行与回测口径](docs/06_交易执行与回测口径.md) | 如何从理想回测走向可交易回测 |
+| [07 远端 CPU 计算工作流](docs/07_远端CPU计算工作流.md) | 本地与远端如何协同完成重计算 |
+| [08 复现说明](docs/08_复现说明.md) | 公开仓库和私有数据归档如何配合 |
+| [09 结果图表索引](docs/09_结果图表索引.md) | 项目图表和结果表在哪里 |
+| [10 踩坑与设计取舍](docs/10_踩坑与设计取舍.md) | 哪些经验最值得以后复用 |
+| [11 术语表](docs/11_术语表.md) | 常用概念的项目内定义 |
 
-## Key Results
+## 代码结构
 
-The final execution-aware comparison shows that the financial-only strategy is interpretable but not strong enough on its own after costs and execution constraints. The GTJA190 + LightGBM version keeps positive evidence after those constraints and outperforms both the financial baseline and the CSI 300 benchmark in the main sample.
+```text
+research/       # 数据清洗、因子计算、建模面板、策略和图表脚本
+tests/          # 使用合成数据的小型单元测试
+assets/figures/ # 策略框架、净值、回撤、特征重要性等图像
+assets/tables/  # 脱敏后的汇总结果表
+scripts/        # 公开仓库审计脚本
+```
 
-The result tables in `report/tables/` provide compact public summaries. They are not a substitute for the private data archive and should be read as research evidence, not as investment advice.
+## 数据与复现边界
 
-## Reproducibility
+本仓库不包含授权原始数据、清洗后的研究面板、远端归档、密钥、账户信息或课程报告文件。完整复现需要使用者拥有等价的数据授权，并按照 [复现说明](docs/08_复现说明.md) 准备私有数据目录。
 
-Use `uv` to create the Python environment:
+公开代码仍然可以运行测试：
 
 ```powershell
 uv sync
 uv run pytest -q
 ```
 
-To rebuild real-data outputs, prepare the private data archive described in `docs/reproducibility_public.md`, then run the pipeline stages in order: cleaning, GTJA factor store, monthly signal snapshots, modeling panel, financial strategy, LightGBM strategy, execution backtest, and reporting.
+## 项目状态
 
-## Documentation
+当前版本已经完成一次完整研究整理：代码、测试、文档、脱敏结果表和公开仓库审计均已纳入版本管理。后续如果继续扩展，我会优先补充章节总览图、更多参数敏感性检验和更细的 GTJA190 因子族解释。
 
-Start with:
-
-- `docs/research_overview.md`
-- `docs/data_pipeline_public.md`
-- `docs/gtja190_operator_reference.md`
-- `docs/gtja190_factor_handbook.md`
-- `docs/modeling_and_backtest_public.md`
-- `docs/reproducibility_public.md`
-
-## Disclaimer
-
-This repository is for research, learning, and workflow documentation only. It does not provide investment recommendations, return guarantees, or redistributable market data.

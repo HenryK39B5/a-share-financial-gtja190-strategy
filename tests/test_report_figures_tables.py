@@ -79,7 +79,7 @@ def test_build_catalog_markdown_lists_relative_artifacts():
         [
             ArtifactRecord(
                 kind="figure",
-                path="figures/figure_01_execution_nav.png",
+                path="figures/01_execution_nav.png",
                 title="策略净值曲线",
                 purpose="比较可交易策略与沪深300。",
             ),
@@ -93,7 +93,7 @@ def test_build_catalog_markdown_lists_relative_artifacts():
     )
 
     assert "# 图表与结果表目录" in markdown
-    assert "figures/figure_01_execution_nav.png" in markdown
+    assert "figures/01_execution_nav.png" in markdown
     assert "tables/table_01_execution_performance.md" in markdown
     assert "报告主绩效表" in markdown
 
@@ -118,5 +118,6 @@ def test_expected_report_artifacts_exclude_ideal_no_cost_backtest():
     figure_paths = [record.path for record in records if record.kind == "figure"]
 
     assert len(figure_paths) == 5
-    assert "figures/figure_06_ideal_monthly_nav.png" not in figure_paths
+    assert "figures/06_ideal_monthly_nav.png" not in figure_paths
     assert all("ideal" not in path for path in figure_paths)
+
