@@ -37,7 +37,9 @@ LightGBM 的价值在于处理非线性关系和特征交互。财务因子和�
 
 增强策略的重要特征以 GTJA190 为主，但财务特征仍然进入前列。这说明模型没有完全抛弃财务信息，而是在财务质量基础上加入更高频的市场排序信号。
 
-![LightGBM 特征重要性](../assets/figures/04_lgbm_feature_importance.png)
+<p align="center">
+  <img src="../assets/figures/04_lgbm_feature_importance.png" alt="LightGBM 特征重要性" width="820">
+</p>
 
 完整表格见：[LightGBM 特征重要性 Top 15](../assets/tables/table_03_lgbm_feature_importance.md)。
 
