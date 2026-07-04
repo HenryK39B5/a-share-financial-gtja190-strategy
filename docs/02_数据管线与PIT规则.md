@@ -2,7 +2,9 @@
 
 数据管线是这个项目最容易出错、也最值得复盘的部分。策略研究中很多“漂亮结果”都可能来自未来函数、错误收益口径或不可交易股票处理不当。因此，我把数据部分拆成几个明确问题：什么数据可用、什么时候可见、用什么收益标签、用什么价格计算因子、如何过滤股票池。
 
-![数据管线与 PIT 规则](../assets/figures/concepts/concept_02_data_pit_pipeline.png)
+<p align="center">
+  <img src="../assets/figures/concepts/concept_02_data_pit_pipeline.png" alt="数据管线与 PIT 规则" width="860">
+</p>
 
 ## 数据类别
 

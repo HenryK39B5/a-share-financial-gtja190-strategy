@@ -11,7 +11,9 @@
 
 它更像一个研究案例和复盘手册，而不是一个可直接运行的完整数据产品。由于原始行情和财务数据存在授权限制，公开仓库只保留代码、文档、测试和脱敏后的汇总结果。
 
-![A 股多因子策略研究总览](assets/figures/concepts/concept_01_readme_overview.png)
+<p align="center">
+  <img src="assets/figures/concepts/concept_01_readme_overview.png" alt="A 股多因子策略研究总览" width="960">
+</p>
 
 ## 如何阅读这个仓库
 
